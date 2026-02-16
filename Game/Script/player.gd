@@ -19,4 +19,23 @@ func _physics_process(delta: float) -> void:
 	else:
 		velocity.x = 0
 		
+	if Input.is_action_just_pressed("Down") and is_on_floor():
+		position.y +=3
+		
 	move_and_slide()			
+
+func _process(delta: float) -> void:
+	update_animation()
+
+func update_animation():
+	if velocity.x !=0:
+		sprite.flip_h = velocity.x <0
+	
+	if is_on_floor():
+		if abs(velocity.x)>= 0.1:
+			sprite.play("run")
+		else:
+			sprite.play("idle")
+	else:
+		sprite.play("jump")		
+			
